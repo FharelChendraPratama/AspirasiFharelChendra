@@ -17,7 +17,7 @@
                             @foreach($kategoris as $kategori)
                                 <option value="{{ $kategori->id }}"
                                     {{ (old('kategoris_id') ?? $inputAspirasi->kategoris_id) == $kategori->id ? 'selected' : '' }}>
-                                    {{ $kategori->name }}
+                                    {{ $kategori->keterangan }}
                                 </option>
                             @endforeach
                         </select>

@@ -34,7 +34,7 @@ class AspirasiController extends Controller
 
         // Filter kategori
         if ($request->filled('kategori')) {
-            $query->where('kategori_id', $request->kategori);
+            $query->where('keterangan', $request->kategori);
         }
 
         // Search

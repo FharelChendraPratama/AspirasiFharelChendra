@@ -29,7 +29,8 @@ protected $fillable = [
         return $this->belongsTo(Kategori::class, 'kategoris_id');
     }
     public function aspirasi()
-    {
-        return $this->belongsTo(Aspirasi::class);
-    }
+{
+    return $this->hasOne(Aspirasi::class, 'input_aspirasis_id');
+}
+
 }

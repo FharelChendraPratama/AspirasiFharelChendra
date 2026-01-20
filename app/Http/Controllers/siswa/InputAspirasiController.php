@@ -17,16 +17,21 @@ class InputAspirasiController extends Controller
     return session('siswa_id');
 }
 
+   public function index()
+{
+    $inputAspirasis = InputAspirasi::with([
+            'siswa',
+            'kategori',
+            'aspirasi' // 🔥 INI YANG KAMU LEWATKAN
+        ])
+        ->where('siswas_id', $this->siswaId())
+        ->latest()
+        ->get();
 
-    public function index()
-    {
-        $inputAspirasis = InputAspirasi::with(['siswa', 'kategori'])
-            ->where('siswas_id', $this->siswaId())
-            ->latest()
-            ->get();
+    return view('siswa.input-aspirasi.index', compact('inputAspirasis'));
+}
 
-        return view('siswa.input-aspirasi.index', compact('inputAspirasis'));
-    }
+
 
     public function create()
     {
@@ -87,15 +92,25 @@ class InputAspirasiController extends Controller
             ->with('success', 'Aspirasi berhasil dikirim dan menunggu peninjauan');
     }
 
-    public function edit(InputAspirasi $inputAspirasi)
-    {
-        if ($inputAspirasi->siswas_id !== $this->siswaId()) {
-            abort(403);
-        }
-
-        $kategoris = Kategori::all();
-        return view('siswa.input-aspirasi.edit', compact('inputAspirasi', 'kategoris'));
+   public function edit(InputAspirasi $inputAspirasi)
+{
+    if ($inputAspirasi->siswas_id !== $this->siswaId()) {
+        abort(403);
     }
+
+    $aspirasi = $inputAspirasi->aspirasi;
+
+    // JIKA STATUS PROSES / SELESAI
+    if (in_array($aspirasi->status, ['Proses', 'Selesai'])) {
+        return redirect()
+            ->route('siswa.input-aspirasi.index')
+            ->with('success', 'Data tidak dapat diedit karena sedang dalam proses penyelesaian');
+    }
+
+    $kategoris = Kategori::all();
+    return view('siswa.input-aspirasi.edit', compact('inputAspirasi', 'kategoris'));
+}
+
 
     public function update(Request $request, InputAspirasi $inputAspirasi)
     {
